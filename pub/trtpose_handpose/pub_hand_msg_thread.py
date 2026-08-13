@@ -12,6 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+import copy
 import json
 import cv2
 import trt_pose.coco
@@ -178,8 +179,8 @@ def create_json(joints, json_pose, json_hand):
     gesture_joints = gesture[0]
     logging.debug(gesture_type[gesture_joints-1])
 
-    new_pose = json_pose
-    new_obj_hand = json_hand
+    new_pose = copy.deepcopy(json_pose)
+    new_obj_hand = copy.deepcopy(json_hand)
     for i in range(len(joints)):
         new_obj_hand['keypoints'][i]['x'] = joints[i][0]
         new_obj_hand['keypoints'][i]['y'] = joints[i][1]
